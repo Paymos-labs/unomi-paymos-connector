@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastPaidLateAt",
+    "name": "Paymos Last Paid Late Timestamp",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "long",
+  "rank": "513.0"
+}

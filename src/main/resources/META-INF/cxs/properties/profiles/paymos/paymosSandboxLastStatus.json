@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosSandboxLastStatus",
+    "name": "Paymos Sandbox Last Status",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "523.0"
+}

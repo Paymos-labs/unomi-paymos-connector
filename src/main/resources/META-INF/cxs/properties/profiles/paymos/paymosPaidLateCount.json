@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosPaidLateCount",
+    "name": "Paymos Late Payment Count",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "integer",
+  "rank": "504.0"
+}

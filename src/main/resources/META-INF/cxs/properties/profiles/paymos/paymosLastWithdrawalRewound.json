@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastWithdrawalRewound",
+    "name": "Paymos Last Withdrawal Rewound",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "boolean",
+  "rank": "518.0"
+}

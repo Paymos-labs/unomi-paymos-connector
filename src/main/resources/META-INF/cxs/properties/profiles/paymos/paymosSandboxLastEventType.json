@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosSandboxLastEventType",
+    "name": "Paymos Sandbox Last Event Type",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "522.0"
+}

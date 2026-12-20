@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastOrderAmount",
+    "name": "Paymos Last Order Amount",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "507.0"
+}

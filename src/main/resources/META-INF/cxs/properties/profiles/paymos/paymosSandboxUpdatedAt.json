@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosSandboxUpdatedAt",
+    "name": "Paymos Sandbox Last Updated Timestamp",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "long",
+  "rank": "524.0"
+}

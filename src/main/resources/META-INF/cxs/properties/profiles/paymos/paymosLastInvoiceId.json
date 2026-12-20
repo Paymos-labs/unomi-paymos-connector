@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastInvoiceId",
+    "name": "Paymos Last Invoice ID",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "501.0"
+}

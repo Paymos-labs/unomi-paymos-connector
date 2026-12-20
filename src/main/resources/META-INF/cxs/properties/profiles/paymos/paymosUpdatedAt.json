@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosUpdatedAt",
+    "name": "Paymos Updated At (Unix Seconds)",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "long",
+  "rank": "511.0"
+}

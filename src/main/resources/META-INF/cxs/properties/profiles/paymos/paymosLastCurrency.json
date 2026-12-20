@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastCurrency",
+    "name": "Paymos Last Currency",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "505.0"
+}

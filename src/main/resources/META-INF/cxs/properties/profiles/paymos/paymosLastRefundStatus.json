@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastRefundStatus",
+    "name": "Paymos Last Refund Status",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "520.0"
+}

@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastNetwork",
+    "name": "Paymos Last Network",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "506.0"
+}

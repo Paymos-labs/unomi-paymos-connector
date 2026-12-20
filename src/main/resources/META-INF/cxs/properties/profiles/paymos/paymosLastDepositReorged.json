@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastDepositReorged",
+    "name": "Paymos Last Deposit Reorged",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "boolean",
+  "rank": "515.0"
+}

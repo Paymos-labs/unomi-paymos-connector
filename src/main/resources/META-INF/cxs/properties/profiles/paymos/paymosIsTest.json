@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosIsTest",
+    "name": "Paymos Is Test Environment",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "boolean",
+  "rank": "508.0"
+}

@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        java: ['17', '21']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Build, test, package OSGi bundle, and verify Javadoc
+        run: mvn -B -V clean verify javadoc:javadoc
+
+      - name: Verify OSGi bundle manifest and CXS resources
+        shell: bash
+        run: |
+          PY_BIN=$(command -v python3 || command -v python)
+          "$PY_BIN" - <<'PY'
+          import re
+          import sys
+          import zipfile
+
+          jar_path = "target/unomi-paymos-connector-1.0.0.jar"
+          with zipfile.ZipFile(jar_path, "r") as zf:
+              names = set(zf.namelist())
+              raw_manifest = zf.read("META-INF/MANIFEST.MF").decode("utf-8")
+
+          unfolded = re.sub(r"\r?\n ", "", raw_manifest)
+          print(raw_manifest)
+
+          required_headers = [
+              "Bundle-SymbolicName: io.paymos.unomi.connector",
+              "Bundle-Blueprint: OSGI-INF/blueprint/blueprint.xml",
+              "Export-Package:",
+              "Import-Package:",
+              "Export-Service:",
+              "org.apache.unomi.api.actions.ActionExecutor",
+              "actionExecutorId=paymosRecordPaymentAction",
+          ]
+          for needle in required_headers:
+              if needle not in unfolded:
+                  sys.exit(f"Missing required OSGi manifest header/token: {needle}")
+
+          required_entries = [
+              "OSGI-INF/blueprint/blueprint.xml",
+              "META-INF/cxs/actions/paymosRecordPaymentAction.json",
+              "META-INF/cxs/rules/paymosConversionRule.json",
+              "META-INF/LICENSE",
+          ]
+          for entry in required_entries:
+              if entry not in names:
+                  sys.exit(f"Missing required OSGi/CXS bundle entry: {entry}")
+
+          cxs_props = sorted(
+              n for n in names
+              if n.startswith("META-INF/cxs/properties/profiles/paymos/") and n.endswith(".json")
+          )
+          if len(cxs_props) != 24:
+              sys.exit(f"Expected 24 CXS profile property descriptors, found {len(cxs_props)}: {cxs_props}")
+
+          foreign_jars = [n for n in names if n.endswith(".jar")]
+          if foreign_jars:
+              sys.exit(f"Unexpected bundled JAR entries in OSGi artifact: {foreign_jars}")
+
+          foreign_classes = [
+              n for n in names
+              if n.endswith(".class") and not n.startswith("io/paymos/unomi/")
+          ]
+          if foreign_classes:
+              sys.exit(f"Unexpected foreign class entries in OSGi artifact: {foreign_classes}")
+
+          print(f"OSGI_VERIFY_OK cxs_properties={len(cxs_props)} foreign_jars=0 foreign_classes=0")
+          PY

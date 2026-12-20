@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastDepositId",
+    "name": "Paymos Last Deposit ID",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "514.0"
+}

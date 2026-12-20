@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "id": "paymosRecordPaymentAction",
+    "name": "Record Paymos payment event",
+    "description": "Maps verified Paymos webhook events (invoices, payment channel deposits, withdrawals, and refunds) onto Apache Unomi profile properties with strict live/sandbox partition isolation, monotonic timestamps, and zero-secret sanitization.",
+    "systemTags": [
+      "profileTags",
+      "event",
+      "availableToEndUser"
+    ],
+    "readOnly": true
+  },
+  "actionExecutor": "paymosRecordPaymentAction",
+  "parameters": [
+    {
+      "id": "allowSandboxProfileUpdates",
+      "type": "boolean",
+      "multivalued": false,
+      "defaultValue": "false"
+    }
+  ]
+}

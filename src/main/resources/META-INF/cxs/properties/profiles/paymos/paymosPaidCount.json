@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosPaidCount",
+    "name": "Paymos Paid Conversion Count",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "integer",
+  "rank": "503.0"
+}

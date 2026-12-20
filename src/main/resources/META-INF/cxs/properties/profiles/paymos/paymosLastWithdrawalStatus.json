@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosLastWithdrawalStatus",
+    "name": "Paymos Last Withdrawal Status",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "string",
+  "rank": "517.0"
+}

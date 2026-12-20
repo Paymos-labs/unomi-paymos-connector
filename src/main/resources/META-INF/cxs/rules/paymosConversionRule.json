@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "id": "paymosConversionRule",
+    "name": "Paymos payment conversion rule",
+    "description": "Updates Apache Unomi customer profile conversion properties whenever a verified paymosPayment event is ingested.",
+    "readOnly": true
+  },
+  "raiseEventOnlyOnceForSession": false,
+  "condition": {
+    "type": "eventTypeCondition",
+    "parameterValues": {
+      "eventTypeId": "paymosPayment"
+    }
+  },
+  "actions": [
+    {
+      "type": "paymosRecordPaymentAction",
+      "parameterValues": {
+        "allowSandboxProfileUpdates": false
+      }
+    }
+  ]
+}

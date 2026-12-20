@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "id": "paymosSandboxEventCount",
+    "name": "Paymos Sandbox Event Count",
+    "systemTags": [
+      "properties",
+      "profileProperties",
+      "paymosProfileProperties"
+    ],
+    "readOnly": true
+  },
+  "type": "integer",
+  "rank": "512.0"
+}
