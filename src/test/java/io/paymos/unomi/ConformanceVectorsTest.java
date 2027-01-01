@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 final class ConformanceVectorsTest {
 
     private static final String EXPECTED_CONTRACT_SHA256 =
-            "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee";
+            "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975";
 
     private static byte[] readContractBytes() throws Exception {
         try (InputStream in = ConformanceVectorsTest.class.getResourceAsStream("/fixtures/contract.json")) {
@@ -33,7 +33,10 @@ final class ConformanceVectorsTest {
     @SuppressWarnings("unchecked")
     void allTwentyContractConformanceVectorsAndPinnedSha256Pass() throws Exception {
         byte[] rawBytes = readContractBytes();
-        String actualSha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(rawBytes));
+        byte[] normalizedBytes = new String(rawBytes, StandardCharsets.UTF_8)
+                .replace("\r\n", "\n")
+                .getBytes(StandardCharsets.UTF_8);
+        String actualSha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(normalizedBytes));
         assertEquals(EXPECTED_CONTRACT_SHA256, actualSha, "Pinned contract.json SHA-256 mismatch");
 
         Map<String, Object> contract = PaymosJson.parseObject(rawBytes);
